@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contador Blackjack</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Manifesto do PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- PWA iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Contador BJ">
+    <link rel="apple-touch-icon" href="icon.png">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Contador de Cartas</h1>
+
+    <div class="stats">
+        <div class="stat">
+            <label>Running Count</label>
+            <div id="runningCount">0</div>
+        </div>
+
+        <div class="stat">
+            <label>True Count</label>
+            <div id="trueCount">0</div>
+        </div>
+
+        <div class="stat">
+            <label>Aposta</label>
+            <div id="advice">Normal</div>
+        </div>
+    </div>
+
+    <div class="selector">
+        <label for="decks">Número de baralhos:</label>
+        <select id="decks" onchange="updateTrueCount()">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+        </select>
+    </div>
+
+    <div class="buttons">
+        <button class="neutral" onclick="addCount(0)">7 • 8 • 9 (0)</button>
+        <button class="plus" onclick="addCount(1)">2 • 3 • 4 • 5 • 6 (+1)</button>
+        <button class="minus" onclick="addCount(-1)">10 • J • Q • K • A (–1)</button>
+    </div>
+
+    <div class="actions">
+        <button onclick="undo()">Desfazer</button>
+        <button onclick="resetCount()">Zerar</button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
